@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="pico.min.css">
+    <script src="htmx.min.js"></script>
+    <title>exomem</title>
+  </head>
+  <body>
+    <main class="container">
+      <h3>
+        Search Tags
+        <span class="htmx-indicator">Searching...</span>
+      </h3>
+
+
+
+<label>
+ Animal:
+ <input name=animal list=animals>
+</label>
+<datalist id=animals>
+ <label>
+  or select from the list:
+  <select name=animal>
+   <option value="">
+   <option>Cat
+   <option>Dog
+  </select>
+ </label>
+</datalist>
+
+
+      
+
+<label>
+ Animal:
+ <input type="email" name=animal list=animals multiple>
+ <datalist id=animals>
+  <option value="Cat">
+  <option value="Dog">
+ </datalist>
+</label>
+
+
+      <input class="form-control" type="search" name="search" placeholder="Begin Typing To Search Tags..." hx-post="/search" hx-trigger="input changed delay:500ms, keyup[key=='Enter'], load" hx-target="#search-results" hx-indicator=".htmx-indicator">
+      <div id="search-results"></div>
+    </main>
+  </body>
+</html>
